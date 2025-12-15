@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            font-size: small;
+        }
+
+
+
+
+        .container {
+            display: flex;
+            gap: 30px;
+            padding: 0px 60px 40px 60px;
+            align-items: flex-start;
+        }
+
+
+        .left {
+            flex: 2;
+        }
+
+        .description,
+        .hints {
+            margin-top: 50px;
+        }
+
+        .hint-box {
+            background-color: rgb(50, 38, 104);
+            padding: 12px;
+            border-radius: 10px;
+
+            cursor: pointer;
+        }
+
+        .flag-submission {
+            background-color: rgb(50, 38, 104);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 65px;
+
+        }
+
+        .flag-submission button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+
+        }
+
+        .flag {
+            margin-top: 20px;
+            bottom: 40px;
+        }
+
+
+
+        .right {
+            flex: 1;
+            background-color: #11141f;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .right img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #11141f;
+            padding: 8px 12px;
+            border-radius: 5px;
+            width: fit-content;
+            margin: 10px auto;
+        }
+
+        .btn-access {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            background-color: #1e90ff;
+            color: white;
+            cursor: pointer;
+
+        }
+
+        .hero {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+
+            position: relative;
+        }
+
+
+        .hero-content {
+            position: absolute;
+            top: 50px;
+            left: 60px;
+            z-index: 10;
+            color: white;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('war-tank-dark-style.png');
+            background-size: cover;
+            background-position: center;
+
+            z-index: 1;
+        }
+
+        .hint-inside {
+            border-radius: 8px;
+
+        }
+
+
+        .hint-box {
+            background-color: #2f2965;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .hint-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            font-size: 16px;
+            color: #ddd;
+        }
+
+        .flag-submission input,
+        button {
+            height: max-content;
+            width: auto;
+            border-radius: 5px;
+            padding: 10px 20px;
+
+
+        }
+    </style>
+</head>
+
+<body>
+
+
+    </div>
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Hitler's Graphy</h1>
+            <p>World War II</p>
+        </div>
+    </div>
+
+
+
+    <div class="container">
+
+        <div class="left">
+            <div class="description">
+                <h1>Challenge Description</h1>
+                <p>There is an Battle between Germany and USA. Hitler's agent KURT LUDWIG and his team sent a USA war
+                    plan to Hitler through the image graphic method. When Hitler saw that message , He get shocked !!
+                    Find
+                    that hidden message !</p>
+            </div>
+
+            <div class="hints">
+                <p>Stuck? Here are some hints to help you solve the challenge:</p>
+            </div>
+
+            <div class="hint-box" onclick="toggleHint('hint1')">
+                <p class="hint-title">Hint 1</p>
+                <p class="hint-text" id="hint1">tap to know hint!</p>
+            </div>
+
+            <div class="hint-box" onclick="toggleHint('hint2')">
+                <p class="hint-title">Hint 2</p>
+                <p class="hint-text" id="hint2">tap to know hint!</p>
+            </div>
+
+            <div class="flag-submission">
+                <h2>Flag Submission</h2>
+                <p>
+                    Flags are unique identifiers that prove your successful completion of a challenge. They may be
+                    hidden
+                    within different elements of the challenge, including files, web pages, network traffic, or embedded
+                    inside the challenge itself.
+                </p>
+                <button onclick="validation()">Submit Flag</button> <input type="text" id="success">
+            </div>
+
+            <div class="flag">
+                <h1>How to Play?</h1>
+                <p>
+                    A Capture the Flag (CTF) is a cybersecurity challenge where you solve problems to find flags.
+                    Each challenge might contain multiple clues, but only the final flag counts for scoring.
+                </p>
+
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="right">
+            <img src="hitler image.png" alt="Challenge Image">
+
+            <div class="tag">Category: Web</div>
+            <div class="tag">Difficulty: Medium</div>
+            <div class="tag">Points: 350</div>
+            <button class="btn-access" onclick="window.location.href='accesschallenge.html'">Access Challenge</button>
+
+        </div>
+
+
+    </div>
+    <script>
+        function toggleHint(id) {
+            let hint = document.getElementById(id);
+            if (id === "hint1") hint.textContent = "Image encryption is placed...";
+            if (id === "hint2") hint.textContent = "Page source will not give exact one...";
+        }
+
+    </script>
+    <script src="flag.js"> </script>
+
+
+</body>
+
+</html>
